@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Pelajar TJKT Discipline & Habit Tracker ⚡</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto space-y-6">
+        
+        <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4 shadow-xl">
+            <div>
+                <h1 class="text-2xl font-black tracking-wide bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+                    PELAJAR TJKT ROUTINE & SLEEP DISCIPLINE
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">SMK Produktif Hub • Zona Asia/Makassar (WITA)</p>
+            </div>
+            <div class="text-center md:text-right bg-slate-900/50 px-6 py-3 rounded-xl border border-slate-700/50 min-w-[220px]">
+                <div id="live-date" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Memuat Hari...</div>
+                <div id="live-clock" class="text-3xl font-mono font-bold text-emerald-400 mt-1">00:00:00</div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-850 p-6 rounded-2xl border border-slate-700 shadow-xl">
+            <div class="flex items-center gap-2 border-b border-slate-700 pb-3 mb-4">
+                <span class="text-2xl">📅</span>
+                <div>
+                    <h2 class="text-lg font-bold">Rencana Aktivitas Hari Ini (<span id="current-day-name" class="text-cyan-400">Senin</span>)</h2>
+                    <p class="text-slate-400 text-xs">Seimbang antara kompetensi keahlian jaringan, ibadah, dan bantu orang tua</p>
+                </div>
+            </div>
+            <div id="schedule-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between space-y-4 shadow-lg">
+                <div>
+                    <div class="flex justify-between items-center">
+                        <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs font-bold rounded-full uppercase">🌅 Pagi Hari</span>
+                        <span class="text-xs text-slate-400 font-mono">Batas: 05:30 WITA</span>
+                    </div>
+                    <h3 class="text-xl font-bold mt-3">Absen BANGUN TIDUR</h3>
+                    <p class="text-slate-400 text-xs mt-1">Rentang Disiplin: <span class="text-cyan-400 font-semibold">04:30 - 05:30 WITA</span></p>
+                </div>
+                <button id="btn-bangun" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold rounded-xl transition-all active:scale-[0.98] cursor-pointer shadow-lg">
+                    Saya Sudah Bangun ☀️
+                </button>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between space-y-4 shadow-lg">
+                <div>
+                    <div class="flex justify-between items-center">
+                        <span class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-full uppercase">🌌 Malam Hari</span>
+                        <span class="text-xs text-slate-400 font-mono">Batas: 21:40 WITA</span>
+                    </div>
+                    <h3 class="text-xl font-bold mt-3">Absen TIDUR MALAM</h3>
+                    <p class="text-slate-400 text-xs mt-1">Rentang Disiplin: <span class="text-amber-400 font-semibold">20:40 - 21:40 WITA</span></p>
+                </div>
+                <button id="btn-tidur" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 font-bold rounded-xl transition-all active:scale-[0.98] cursor-pointer shadow-lg">
+                    Saya Siap Tidur 🌙
+                </button>
+            </div>
+
+        </div>
+
+        <div class="bg-slate-800 rounded-2xl border border-slate-700 shadow-xl overflow-hidden">
+            <div class="p-5 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+                <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                    📋 Jurnal Kedisiplinan & Performa Uptime Tubuh
+                </h3>
+                <button id="btn-clear" class="text-xs text-red-400 hover:text-red-300 font-medium transition-colors cursor-pointer">
+                    Reset Log
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/40 text-slate-400 font-semibold border-b border-slate-700/50 text-xs uppercase tracking-wider">
+                            <th class="p-4">Hari / Tanggal</th>
+                            <th class="p-4">Waktu WITA</th>
+                            <th class="p-4">Kategori</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4">Catatan Performa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log-table-body" class="divide-y divide-slate-700/50">
+                        </tbody>
+                </table>
+                <div id="empty-state" class="p-8 text-center text-slate-500 hidden">
+                    Belum ada riwayat terekam. Pastikan koneksi disiplin Anda aman!
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // MASTER JADWAL MINGGUAN KHUSUS PELAJAR SMK TJKT
+        const weeklySchedule = {
+            "Senin": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🏃 Lari / Joging (Pagi atau Sore)",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Membersihkan Kamar & Membantu Orang Tua",
+                "🛠️ Praktik Lab Jaringan: Simulasi Cisco Packet Tracer / GNS3"
+            ],
+            "Selasa": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🏋️ Workout: Full Body Sesi Ringan",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Menyapu/Mengepel Rumah & Membantu Orang Tua",
+                "🎮 Streaming Hiburan / Casual Gaming"
+            ],
+            "Rabu": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🏃 Lari / Joging (Pagi atau Sore)",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Membersihkan Workspace & Membantu Orang Tua",
+                "🐧 Eksplorasi Linux Server & Administrasi Jaringan"
+            ],
+            "Kamis": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🏋️ Workout: Upper Body Sesi Fokus",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Merapikan Dapur/Rumah & Membantu Orang Tua",
+                "🎧 Streaming Edukasi / Dokumenter Cyber Security"
+            ],
+            "Jumat": [
+                "🕌 Ibadah Sholat 5 Waktu (Sesi Sholat Jumat) & Mengaji",
+                "🧘 Peregangan Tubuh (Stretching Ringan)",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Membantu Tugas Rumah / Bantu Orang Tua",
+                "🍿 Streaming Santai / Refleksi Progress Mingguan"
+            ],
+            "Sabtu": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🏃 Lari / Joging (Pagi atau Sore)",
+                "📚 Membaca Buku Minimal 15 Halaman",
+                "🧹 Deep Cleaning Rumah & Membantu Orang Tua",
+                "🎮 Streaming Bebas Akhir Pekan"
+            ],
+            "Minggu": [
+                "🕌 Ibadah Sholat 5 Waktu Tepat Waktu & Mengaji",
+                "🛌 Istirahat Total Tubuh (Recovery)",
+                "📚 Membaca Buku / Artikel Ringan Tekno",
+                "🧹 Menata Ulang Kamar & Membantu Orang Tua",
+                "🧘 Review Topologi Jaringan / Siap Mentalkan Senin"
+            ]
+        };
+
+        function getWitaDateTime() {
+            const now = new Date();
+            const witaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Makassar"}));
+            
+            const hariNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const namaHari = hariNames[witaTime.getDay()];
+
+            const yyyy = witaTime.getFullYear();
+            const mm = String(witaTime.getMonth() + 1).padStart(2, '0');
+            const dd = String(witaTime.getDate()).padStart(2, '0');
+            
+            const hh = String(witaTime.getHours()).padStart(2, '0');
+            const min = String(witaTime.getMinutes()).padStart(2, '0');
+            const sec = String(witaTime.getSeconds()).padStart(2, '0');
+
+            return {
+                namaHari: namaHari,
+                stringTanggal: `${dd}-${mm}-${yyyy}`,
+                stringWaktu: `${hh}:${min}:${sec}`,
+                objekWaktu: witaTime,
+                jam: witaTime.getHours(),
+                menit: witaTime.getMinutes()
+            };
+        }
+
+        function loadTodaySchedule(currentDay) {
+            document.getElementById('current-day-name').innerText = currentDay;
+            const container = document.getElementById('schedule-container');
+            container.innerHTML = '';
+            
+            weeklySchedule[currentDay].forEach(task => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/60 border border-slate-700/60 p-3 rounded-xl flex items-center gap-3 text-sm font-medium";
+                
+                let emoji = "⚡";
+                if (task.includes("🕌")) emoji = "🕌";
+                if (task.includes("🏃") || task.includes("🏋️")) emoji = "💪";
+                if (task.includes("📚")) emoji = "📖";
+                if (task.includes("🧹")) emoji = "🧹";
+                if (task.includes("🛠️") || task.includes("🐧")) emoji = "💻";
+                if (task.includes("Streaming") || task.includes("🎮")) emoji = "🖥️";
+
+                card.innerHTML = `<span class="text-cyan-400 text-base">${emoji}</span> <span>${task.replace(/🕌 |🏃 |🏋️ |📚 |🧹 |🛠️ |🐧 |🎮 /g, '')}</span>`;
+                container.appendChild(card);
+            });
+        }
+
+        function updateLiveClock() {
+            const waktu = getWitaDateTime();
+            document.getElementById('live-date').innerText = waktu.objekWaktu.toLocaleDateString('id-ID', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Makassar'
+            });
+            document.getElementById('live-clock').innerText = waktu.stringWaktu;
+            
+            if(document.getElementById('current-day-name').innerText !== waktu.namaHari) {
+                loadTodaySchedule(waktu.namaHari);
+            }
+        }
+        setInterval(updateLiveClock, 1000);
+        loadTodaySchedule(getWitaDateTime().namaHari);
+        updateLiveClock();
+
+        // Storage Database
+        let dbAbsen = JSON.parse(localStorage.getItem('db_absen_tjkt')) || [];
+
+        function simpanAbsen(kategori, status, catatan) {
+            const tglWaktu = getWitaDateTime();
+            
+            const sudahAbsen = dbAbsen.some(item => item.tanggal === tglWaktu.stringTanggal && item.kategori === kategori);
+            if (sudahAbsen) {
+                alert(`❌ [GAGAL] Anda sudah melakukan absen ${kategori} hari ini!`);
+                return;
+            }
+
+            dbAbsen.unshift({
+                hari: tglWaktu.namaHari,
+                tanggal: tglWaktu.stringTanggal,
+                waktu: tglWaktu.stringWaktu,
+                kategori: kategori,
+                status: status,
+                catatan: catatan
+            });
+
+            localStorage.setItem('db_absen_tjkt', JSON.stringify(dbAbsen));
+            renderTable();
+            alert(`✅ [SUKSES] Absen ${kategori} berhasil disimpan.`);
+        }
+
+        document.getElementById('btn-bangun').addEventListener('click', () => {
+            const waktu = getWitaDateTime();
+            const totalMenit = (waktu.jam * 60) + waktu.menit;
+            const batasMulai = (4 * 60) + 30;
+            const batasAkhir = (5 * 60) + 30;
+
+            if (totalMenit < batasMulai) {
+                alert("🛑 Ping gagal! Sesi bangun tidur baru diizinkan mulai jam 04:30 WITA.");
+            } else if (totalMenit <= batasAkhir) {
+                simpanAbsen("BANGUN", "TEPAT WAKTU", "Uptime 100%! Siap sholat subuh, mengaji, dan persiapan sekolah.");
+            } else {
+                const selisih = totalMenit - batasAkhir;
+                simpanAbsen("BANGUN", "TERLAMBAT", `Sistem bangun mengalami delay ${selisih} menit.`);
+            }
+        });
+
+        document.getElementById('btn-tidur').addEventListener('click', () => {
+            const waktu = getWitaDateTime();
+            const totalMenit = (waktu.jam * 60) + waktu.menit;
+            const batasMulai = (20 * 60) + 40;
+            const batasAkhir = (21 * 60) + 40;
+
+            if (totalMenit < batasMulai) {
+                alert("🛑 Shutdown ditolak! Selesaikan sisa tugas praktek jaringan, membaca buku, atau membantu orang tua.");
+            } else if (totalMenit <= batasAkhir) {
+                simpanAbsen("TIDUR", "TEPAT WAKTU", "Berhasil shutdown sistem tepat waktu untuk recovery optimal.");
+            } else {
+                simpanAbsen("TIDUR", "BEGADANG", "Sistem mengalami overload karena begadang. Kurangi screentime!");
+            }
+        });
+
+        function renderTable() {
+            const tbody = document.getElementById('log-table-body');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = '';
+
+            if (dbAbsen.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            dbAbsen.forEach(item => {
+                let statusColor = "bg-red-500/10 text-red-400 border-red-500/30";
+                if (item.status === "TEPAT WAKTU") {
+                    statusColor = "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+                }
+
+                const row = `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="p-4 font-medium text-slate-300"><span class="text-xs text-slate-400 block">${item.hari}</span>${item.tanggal}</td>
+                        <td class="p-4 font-mono text-slate-300">${item.waktu}</td>
+                        <td class="p-4"><span class="font-bold text-xs ${item.kategori === 'BANGUN' ? 'text-cyan-400' : 'text-amber-400'}">${item.kategori === 'BANGUN' ? '☀️ BANGUN' : '🌙 TIDUR'}</span></td>
+                        <td class="p-4"><span class="px-2.5 py-1 text-xs font-bold rounded-md border ${statusColor}">${item.status}</span></td>
+                        <td class="p-4 text-slate-400 text-xs">${item.catatan}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            if (confirm("Ingin mereset logs kedisiplinan TJKT Anda?")) {
+                dbAbsen = [];
+                localStorage.removeItem('db_absen_tjkt');
+                renderTable();
+            }
+        });
+
+        renderTable();
+    </script>
+</body>
+</html>
